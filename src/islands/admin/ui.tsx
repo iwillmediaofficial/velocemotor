@@ -55,3 +55,34 @@ export function Switch({ checked, onChange, label }: { checked: boolean; onChang
 
 export const Empty = ({ children }: { children: ComponentChildren }) => <div class="empty">{children}</div>;
 export const Loading = () => <p class="muted" style="padding:20px">Loading…</p>;
+
+/* ---------- upload heading with an "i" button: best pixel size, shape and file size ---------- */
+export type ImgSpec = { use: string; px: string; shape: string };
+let helpSeq = 0;
+export function UploadHeading({ title, specs, tips = [] }: { title: string; specs: ImgSpec[]; tips?: string[] }) {
+  const [open, setOpen] = useState(false);
+  const [id] = useState(() => `img-help-${++helpSeq}`);
+  return (
+    <>
+      <span class="up-head">
+        {title}
+        <button type="button" class="info-btn" aria-label={`Best image size for ${title}`} aria-expanded={open} aria-controls={id}
+          title="Best image size" onClick={() => setOpen((o) => !o)}>i</button>
+      </span>
+      {open && (
+        <div id={id} class="img-help">
+          <table>
+            <thead><tr><th>Use</th><th>Best size</th><th>Shape</th></tr></thead>
+            <tbody>{specs.map((s) => <tr><td>{s.use}</td><td><b>{s.px}</b></td><td>{s.shape}</td></tr>)}</tbody>
+          </table>
+          <p><b>File:</b> JPG, PNG or WebP, ideally <b>1–5 MB</b> (up to about 10 MB is fine). The admin converts it to small, fast
+            WebP files (usually under 300 KB) automatically, so there is no need to compress it first.</p>
+          <ul>
+            {tips.map((t) => <li>{t}</li>)}
+            <li>Use the original photo. Screenshots and WhatsApp-forwarded images are already low quality and look blurry.</li>
+          </ul>
+        </div>
+      )}
+    </>
+  );
+}

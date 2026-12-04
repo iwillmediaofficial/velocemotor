@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'preact/hooks';
 import { deleteImage, errMsg, must, sb, uploadImage } from './lib';
-import { Empty, Loading, Modal, Switch, useToast } from './ui';
+import { Empty, Loading, Modal, Switch, UploadHeading, useToast } from './ui';
 import type { ProductImage, Segment, Spec, Vehicle } from '../../lib/types';
 import { inr, slugify } from '../../lib/format';
 import { imgUrl } from '../../lib/media';
@@ -225,9 +225,14 @@ function ProductEditor({ row, segments, vehicles, nextSort, onClose, onSaved }: 
         </fieldset>
 
         <div class="field full">
-          <span style="font-size:.8rem;font-weight:600">Photos (first photo is the main image)</span>
+          <UploadHeading title="Photos (first photo is the main image)"
+            specs={[{ use: 'Product photo', px: '1600 × 1600 px', shape: 'Square (1 : 1). At least 1000 × 1000 px.' }]}
+            tips={[
+              'Centre the product with some empty space around it: product cards trim a little off the top and bottom.',
+              'Plain, uncluttered background and good light. Add 2–4 photos from different angles.',
+            ]} />
           <label class="uploader">
-            {uploading ? `Uploading ${uploading}…` : 'Click to add photos (JPG/PNG/WebP). They are resized in your browser to 480 / 960 / 1600 px WebP before upload.'}
+            {uploading ? `Uploading ${uploading}…` : 'Click to add photos (JPG, PNG or WebP)'}
             <input type="file" accept="image/*" multiple hidden onChange={(e) => { onFiles(e.currentTarget.files); e.currentTarget.value = ''; }} />
           </label>
           <div class="up-list">

@@ -1,7 +1,7 @@
 // Admin → Offers & Launches: the home page slider. Saving publishes automatically (like products).
 import { useEffect, useState } from 'preact/hooks';
 import { deleteImage, errMsg, must, sb, todayIST, uploadImage } from './lib';
-import { Empty, Loading, Modal, Switch, useToast } from './ui';
+import { Empty, Loading, Modal, Switch, UploadHeading, useToast } from './ui';
 import type { ProductImage, PromoKind } from '../../lib/types';
 import { fmtDate, waLink } from '../../lib/format';
 import { imgUrl } from '../../lib/media';
@@ -271,12 +271,25 @@ function PromoEditor({ row, links, nextSort, onClose, onSaved }: {
         <div class="field"><label for="pr-ends_on">Show until (optional, inclusive)</label><input {...inp('ends_on', { type: 'date' })} /><span class="err-msg">{errors.ends_on}</span></div>
 
         <div class="field full">
-          <span style="font-size:.8rem;font-weight:600">Image (recommended 1600 × 600 px, main subject on the right; text is placed on the left)</span>
+          <UploadHeading title="Image"
+            specs={[
+              { use: 'Slide with website text', px: '1600 × 600 px', shape: 'Wide (8 : 3)' },
+              { use: 'Finished banner (text in the image)', px: '1600 × 600 px', shape: 'Wide (8 : 3)' },
+            ]}
+            tips={[
+              'Slide with website text: keep the bike or product in the right half. The left side is darkened for the title and button.',
+              'Finished banner: keep text at least 100 px from the left and right edges, where the slider arrows sit.',
+            ]} />
           {imageBox('main', image, setImage)}
           <span class="err-msg">{errors.image}{errors.alt}</span>
         </div>
         <div class="field full">
-          <span style="font-size:.8rem;font-weight:600">Mobile image (optional). Finished banner: 1080 × 1350 px portrait. Other slides: 1200 × 750 px, shown above the text. Without it, phones show a crop of the main image.</span>
+          <UploadHeading title="Mobile image (optional)"
+            specs={[
+              { use: 'Finished banner (text in the image)', px: '1080 × 1350 px', shape: 'Portrait (4 : 5)' },
+              { use: 'Slide with website text', px: '1200 × 750 px', shape: 'Landscape (16 : 10), shown above the text' },
+            ]}
+            tips={['Optional. Without it, phones show the main image: cropped for slides with text, shrunk to fit for finished banners.']} />
           {imageBox('mobile', imageMobile, setImageMobile)}
         </div>
 
