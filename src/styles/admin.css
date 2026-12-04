@@ -99,3 +99,23 @@ body{background:#f1f2f4}
 .img-help th{font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:#5d636c}
 .img-help p{margin:0 0 6px}
 .img-help ul{margin:0;padding-left:18px}
+
+/* Offers & Launches: desktop + phone previews and list thumbnails */
+.promo-previews{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:16px;align-items:start}
+@media (max-width:760px){.promo-previews{grid-template-columns:1fr}}
+.promo-thumbs{display:flex;gap:6px;align-items:center}
+.thumb.phone{width:36px;height:45px}
+.thumb.none{background:#f1f3f5;border:1px dashed #c3c7cd;color:#8a9099;font-size:.8rem}
+/* mirror of the site's phone layout (global.css, max-width:700px), scoped to the admin preview */
+.promo-phone .promo{aspect-ratio:auto;display:flex;flex-direction:column}
+.promo-phone .promo:not(.promo-banner) picture{position:relative;display:block;height:auto;aspect-ratio:16/10;flex:none}
+.promo-phone .promo:not(.promo-banner) picture::after{content:"";position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(0deg,var(--carbon-950),transparent)}
+.promo-phone .promo:not(.promo-banner)::before{display:none}
+.promo-phone .promo-body{max-width:none;height:auto;flex:1;justify-content:flex-start;padding:14px 16px 18px;gap:8px}
+.promo-phone .promo-body h3{font-size:1.2rem}
+.promo-phone .promo-body p{font-size:.8rem}
+.promo-phone .promo-hl{font-size:1.15rem}
+.promo-phone .promo-plain{min-height:240px}
+.promo-phone .promo-plain .promo-body{justify-content:center}
+.promo-phone .promo-banner{aspect-ratio:4/5}
+.promo-phone .promo-banner.wide-only{aspect-ratio:8/3}

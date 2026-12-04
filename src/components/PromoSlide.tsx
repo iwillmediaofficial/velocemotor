@@ -10,14 +10,16 @@ type SlideData = Pick<Promo, 'kind' | 'title' | 'subtitle' | 'highlight' | 'cta_
 const isExternal = (url: string) => /^https:\/\//i.test(url);
 const SIZES = '(max-width: 1240px) 100vw, 1200px';
 
-export default function PromoSlide({ p, eager = false }: { p: SlideData; eager?: boolean }) {
+// `phone` (admin preview only): show the picture a phone would get, whatever the screen size.
+export default function PromoSlide({ p, eager = false, phone = false }: { p: SlideData; eager?: boolean; phone?: boolean }) {
   const ext = isExternal(p.cta_url) ? { target: '_blank', rel: 'noopener' } : {};
-  const img = p.image && (
+  const main = phone && p.image_mobile ? p.image_mobile : p.image;
+  const img = main && (
     <picture>
-      {p.image_mobile && <source media="(max-width: 700px)" type="image/webp" srcset={srcset(p.image_mobile)} sizes="100vw" />}
+      {!phone && p.image_mobile && <source media="(max-width: 700px)" type="image/webp" srcset={srcset(p.image_mobile)} sizes="100vw" />}
       <img
-        src={imgUrl(p.image, 960)} srcset={srcset(p.image)} sizes={SIZES} width={p.image.w} height={p.image.h}
-        alt={p.image_has_text ? p.image.alt || p.title : ''} loading={eager ? 'eager' : 'lazy'} decoding="async"
+        src={imgUrl(main, 960)} srcset={srcset(main)} sizes={phone ? '300px' : SIZES} width={main.w} height={main.h}
+        alt={p.image_has_text ? main.alt || p.title : ''} loading={eager ? 'eager' : 'lazy'} decoding="async"
       />
     </picture>
   );

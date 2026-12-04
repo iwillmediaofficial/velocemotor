@@ -121,7 +121,14 @@ export default function Promos({ onChange }: { onChange: () => void }) {
                       <button class="btn btn-sm btn-outline" style="padding:.2rem .5rem" disabled={i === 0} onClick={() => move(i, -1)} aria-label={`Move "${r.title}" up`}>↑</button>{' '}
                       <button class="btn btn-sm btn-outline" style="padding:.2rem .5rem" disabled={i === rows.length - 1} onClick={() => move(i, 1)} aria-label={`Move "${r.title}" down`}>↓</button>
                     </td>
-                    <td><div class="thumb" style="width:96px">{r.image ? <img src={imgUrl(r.image, 480)} alt="" /> : <span class="promo-thumb-plain" />}</div></td>
+                    <td>
+                      <div class="promo-thumbs">
+                        <div class="thumb" style="width:96px" title="Desktop">{r.image ? <img src={imgUrl(r.image, 480)} alt="" /> : <span class="promo-thumb-plain" />}</div>
+                        <div class={`thumb phone${r.image_mobile ? '' : ' none'}`} title={r.image_mobile ? 'Phone (mobile image)' : 'Phone: no mobile image, uses the main image'}>
+                          {r.image_mobile ? <img src={imgUrl(r.image_mobile, 480)} alt="" /> : '—'}
+                        </div>
+                      </div>
+                    </td>
                     <td><b>{r.title}</b>{r.highlight && <><br /><small class="muted">{r.highlight}</small></>}</td>
                     <td>{PROMO_KINDS[r.kind]}</td>
                     <td style="white-space:nowrap">{dateRange(r)}</td>
@@ -241,13 +248,22 @@ function PromoEditor({ row, links, nextSort, onClose, onSaved }: {
     </div>
   );
 
+  const preview = { ...v, title: v.title || 'Your offer title', cta_label: v.cta_label || 'Book Now', image, image_mobile: imageMobile };
+
   return (
     <Modal title={row ? `Edit slide: ${row.title}` : 'Add slide'} onClose={close} wide>
       <form class="form-grid" noValidate onSubmit={save}>
         <div class="field full">
-          <span style="font-size:.8rem;font-weight:600">Live preview (desktop)</span>
-          <div class="promo-preview">
-            <PromoSlide p={{ ...v, title: v.title || 'Your offer title', cta_label: v.cta_label || 'Book Now', image, image_mobile: imageMobile }} eager />
+          <div class="promo-previews">
+            <div>
+              <span style="font-size:.8rem;font-weight:600">Live preview (desktop)</span>
+              <div class="promo-preview"><PromoSlide p={preview} eager /></div>
+            </div>
+            <div>
+              <span style="font-size:.8rem;font-weight:600">Phone</span>
+              <div class="promo-preview promo-phone"><PromoSlide p={preview} eager phone /></div>
+              <small class="muted">{imageMobile ? 'Uses the mobile image' : image ? 'No mobile image: uses the main image' : ''}</small>
+            </div>
           </div>
         </div>
 
