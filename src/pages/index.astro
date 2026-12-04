@@ -126,11 +126,16 @@ const segArt: Record<string, string> = { cruiser: pair('#1E6FE8'), commuter: pai
 <script is:inline define:vars={{ vehicles: vehicles.map((v) => ({ id: v.id, brand: v.brand, model: v.model })) }}>
   const brand = document.getElementById('f-brand');
   const model = document.getElementById('f-model');
-  brand.addEventListener('change', () => {
+  const fill = (keep = '') => {
     const list = vehicles.filter((v) => v.brand === brand.value);
     model.replaceChildren(new Option('All models', ''), ...list.map((v) => new Option(v.model, v.id)));
     model.disabled = !brand.value;
-  });
+    if (keep && list.some((v) => v.id === keep)) model.value = keep;
+  };
+  brand.addEventListener('change', () => fill());
   // Drop the brand param when a specific model is chosen (cleaner URL)
   document.getElementById('finder').addEventListener('submit', () => { if (model.value) brand.disabled = true; });
+  // Coming Back to this page, the browser restores the chosen brand (or the whole page, with the brand still
+  // disabled from the submit above) without firing "change": unlock the brand and rebuild the model list.
+  addEventListener('pageshow', () => { brand.disabled = false; fill(model.value); });
 </script>
